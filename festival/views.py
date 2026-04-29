@@ -47,3 +47,24 @@ def editar_concerto_view(request, concerto_id):
     }
 
     return render(request, 'festival/editar_concerto.html', context)
+
+def apagar_concerto_view(request, concerto_id):
+    concerto = get_object_or_404(Concerto, id=concerto_id)
+    
+    if request.method == 'POST':
+        concerto.delete()
+        return redirect('dias')
+    
+
+def novo_concerto_view(request):
+    if request.method == 'POST':
+        form = ConcertoForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('dias')
+    else:
+        form = ConcertoForm()
+    
+    context = {'form': form}
+    
+    return render(request, 'festival/novo_concerto.html', context)
